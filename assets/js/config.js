@@ -4,7 +4,7 @@
  */
 window.BRIEFING_CONFIG = {
   // Nome que aparece no topo do formulário (o seu nome ou o do seu estúdio).
-  studioName: 'Felipe Cavalcante | Páginas para negócios locais',
+  studioName: 'Felipe Cavalcante',
 
   // WhatsApp que recebe as respostas. Só números, com código do país e DDD.
   // Exemplo: 5511999999999
