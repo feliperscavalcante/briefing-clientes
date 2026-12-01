@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Briefing da Página</title>
+  <meta name="description" content="Formulário para o cliente contar sobre o negócio e a página que quer ter.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#F3F5FA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0D1120" media="(prefers-color-scheme: dark)">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="top-inner">
+        <span class="brand" id="brand"></span>
+        <span class="step-label" id="stepLabel"></span>
+      </div>
+      <div class="progress" id="progress" role="progressbar" aria-label="Progresso do formulário" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span class="progress-fill" id="progressFill"></span>
+      </div>
+    </header>
+
+    <main class="view" id="view" tabindex="-1"></main>
+  </div>
+
+  <footer class="nav" id="nav"></footer>
+
+  <noscript>
+    <p style="padding:24px;font-family:sans-serif">Ative o JavaScript do navegador para preencher este formulário.</p>
+  </noscript>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/questions.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
