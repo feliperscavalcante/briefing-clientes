@@ -15,6 +15,7 @@
  *   otherPlaceholder  (só multi) dica do campo de texto aberto pela opção com other: true
  *   when      função que decide se a pergunta aparece (recebe o contexto c)
  *
+ * Em perguntas multi, uma opção com exclusive: true (ex.: "Não sei dizer") desmarca as demais ao ser escolhida.
  * Em perguntas multi, uma opção com other: true abre um campo de texto quando é marcada.
  *
  * O contexto c tem:
@@ -99,6 +100,56 @@
       list.push({ value: 'reconhecimento', label: 'Reconhecimento e autoridade na área' });
     }
     list.push({ value: 'outro', label: 'Outro', other: true });
+    return list;
+  }
+
+  // Dúvidas que fazem o cliente hesitar mudam conforme o tipo de negócio.
+  function hesitacaoOptions(c) {
+    var sets = {
+      hospedagem: [
+        ['preco', 'Preço'],
+        ['confianca', 'Falta de confiança'],
+        ['plataforma', 'Costume de reservar por plataformas como Airbnb ou Booking'],
+        ['pagamento', 'Receio de pagar direto ao anfitrião'],
+        ['distancia', 'Distância ou localização']
+      ],
+      alimentacao: [
+        ['preco', 'Preço'],
+        ['confianca', 'Dúvida sobre a qualidade'],
+        ['plataforma', 'Costume de pedir por aplicativos de delivery'],
+        ['distancia', 'Distância ou área de entrega']
+      ],
+      saude: [
+        ['preco', 'Valor do atendimento'],
+        ['confianca', 'Dúvida se o profissional ou a abordagem é a certa'],
+        ['primeiro_passo', 'Receio de dar o primeiro passo'],
+        ['horario', 'Falta de tempo ou de horário disponível'],
+        ['convenio', 'Dúvida sobre plano de saúde ou reembolso'],
+        ['distancia', 'Distância ou atendimento só presencial']
+      ],
+      servico: [
+        ['preco', 'Preço'],
+        ['confianca', 'Falta de confiança'],
+        ['prazo', 'Dúvida sobre prazo ou garantia'],
+        ['conhecido', 'Costume de contratar quem já conhece'],
+        ['distancia', 'Distância ou localização']
+      ],
+      comercio: [
+        ['preco', 'Preço'],
+        ['confianca', 'Falta de confiança'],
+        ['plataforma', 'Costume de comprar online ou em outro lugar'],
+        ['distancia', 'Distância ou localização']
+      ]
+    };
+    var base = sets[c.a.tipo] || [
+      ['preco', 'Preço'],
+      ['confianca', 'Falta de confiança'],
+      ['plataforma', 'Costume de usar outro fornecedor'],
+      ['distancia', 'Distância ou localização']
+    ];
+    var list = base.map(function (x) { return { value: x[0], label: x[1] }; });
+    list.push({ value: 'outro', label: 'Outro', other: true });
+    list.push({ value: 'nao_sei', label: 'Não sei dizer', exclusive: true });
     return list;
   }
 
@@ -322,15 +373,10 @@
       section: 'Sua página',
       label: 'O que faz o cliente hesitar',
       title: 'O que faz as pessoas hesitarem antes de fechar com você?',
-      help: 'Pode marcar mais de uma. A página vai responder a essas dúvidas antes de elas surgirem.',
+      help: 'Pode marcar mais de uma. Se faltar alguma, use "Outro". A página vai responder a essas dúvidas antes de elas surgirem.',
+      otherPlaceholder: 'Qual outra dúvida os clientes costumam ter?',
       when: isStandard,
-      options: [
-        { value: 'preco', label: 'Preço' },
-        { value: 'confianca', label: 'Falta de confiança' },
-        { value: 'plataforma', label: 'Costume de usar outra plataforma' },
-        { value: 'distancia', label: 'Distância ou localização' },
-        { value: 'nao_sei', label: 'Não sei dizer' }
-      ]
+      options: hesitacaoOptions
     },
 
     /* Só perfil premium */

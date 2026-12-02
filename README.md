@@ -23,11 +23,15 @@ No final, o cliente envia as respostas para o seu WhatsApp, já formatadas.
 briefing-landing-pages/
 ├── index.html              Estrutura da página (não tem perguntas aqui)
 ├── README.md               Este arquivo
+├── CHANGELOG.md            Histórico de versões
 ├── .gitignore              Arquivos que o Git deve ignorar
 ├── .nojekyll               Avisa o GitHub Pages para não processar o site com Jekyll
 ├── assets/
 │   ├── css/
 │   │   └── style.css       Visual (cores, tipografia, layout)
+│   ├── img/
+│   │   ├── preview.png     Imagem do cartão do link no WhatsApp
+│   │   └── favicon.svg     Ícone da aba do navegador
 │   └── js/
 │       ├── config.js       Seus dados: nome, WhatsApp, regra do perfil premium
 │       ├── questions.js    Todas as perguntas e as regras de quando aparecem

@@ -495,6 +495,17 @@
       var otherWrap = null;
       var otherInput = null;
 
+      var multiButtons = [];
+      var otherOpt = multiOpts.filter(function (o) { return o.other; })[0];
+
+      // Reflete o estado salvo nos botões e mostra ou esconde o campo de "Outro".
+      function syncMulti() {
+        multiButtons.forEach(function (item) {
+          item.btn.setAttribute('aria-checked', String(state.answers[q.id].indexOf(item.o.value) !== -1));
+        });
+        if (otherWrap && otherOpt) { otherWrap.hidden = state.answers[q.id].indexOf(otherOpt.value) === -1; }
+      }
+
       multiOpts.forEach(function (o) {
         var on = state.answers[q.id].indexOf(o.value) !== -1;
         var btn = h('button', { type: 'button', class: 'opt opt--multi', role: 'checkbox', 'aria-checked': String(on) },
@@ -503,29 +514,36 @@
         btn.addEventListener('click', function () {
           var arr = state.answers[q.id];
           var at = arr.indexOf(o.value);
-          if (at === -1) {
-            if (q.max && arr.length >= q.max) {
-              showError('Escolha até ' + q.max + ' opções. Desmarque uma para trocar.');
-              return;
+          var turningOn = at === -1;
+          if (turningOn) {
+            if (o.exclusive) {
+              // "Não sei dizer" e similares não combinam com as outras opções
+              arr.length = 0;
+            } else {
+              multiOpts.forEach(function (x) {
+                var xi = arr.indexOf(x.value);
+                if (x.exclusive && xi !== -1) { arr.splice(xi, 1); }
+              });
+              if (q.max && arr.length >= q.max) {
+                showError('Escolha até ' + q.max + ' opções. Desmarque uma para trocar.');
+                syncMulti();
+                return;
+              }
             }
             arr.push(o.value);
           } else {
             arr.splice(at, 1);
           }
-          var nowOn = at === -1;
-          btn.setAttribute('aria-checked', String(nowOn));
-          if (o.other && otherWrap) {
-            otherWrap.hidden = !nowOn;
-            if (nowOn) { focusAfterRender(otherInput); }
-          }
+          syncMulti();
+          if (o.other && turningOn && otherInput) { focusAfterRender(otherInput); }
           save();
           showError('');
           refreshSubmit();
         });
+        multiButtons.push({ o: o, btn: btn });
         group.appendChild(btn);
       });
 
-      var otherOpt = multiOpts.filter(function (o) { return o.other; })[0];
       if (otherOpt) {
         otherInput = h('input', {
           class: 'field field--other', type: 'text', id: 'other-field', name: q.id + '_outro',

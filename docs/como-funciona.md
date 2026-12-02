@@ -115,11 +115,12 @@ Use `type: 'multi'`. Duas opções extras controlam o comportamento:
 }
 ```
 
+- Uma opção com `exclusive: true` (por exemplo "Não sei dizer") desmarca as outras ao ser escolhida, e é desmarcada se o cliente escolher outra opção.
 - Com `max`, o formulário avisa "Escolha até N opções" ao passar do limite.
 - A opção com `other: true` abre um campo de texto. Se o cliente marcar "Outro" e deixar o campo vazio, o formulário pede que ele descreva antes de avançar.
 - Na mensagem e na revisão, o texto aparece como `Outro: o que o cliente escreveu`.
 - O texto livre fica guardado em `answers[id + '__outro']`.
-- A pergunta "O que diferencia o seu trabalho?" (`diferenciais`) usa isso, e as opções mudam conforme o tipo de negócio. Veja a função `diferenciaisOptions` em `questions.js`.
+- A pergunta "O que diferencia o seu trabalho?" (`diferenciais`) usa isso, e as opções mudam conforme o tipo de negócio. Veja a função `diferenciaisOptions` em `questions.js`. A pergunta de hesitação (`hesitacao`) funciona do mesmo jeito, com a função `hesitacaoOptions`.
 
 ### Mostrar uma pergunta só em certos casos
 

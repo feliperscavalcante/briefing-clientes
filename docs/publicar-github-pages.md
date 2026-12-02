@@ -32,27 +32,58 @@ Tempo estimado: 10 minutos para o endereço padrão do GitHub, mais o tempo de p
 
 ## Etapa 2. Enviar os arquivos
 
-Abra o terminal dentro da pasta do projeto (a pasta que contém o `index.html`) e rode, um comando por vez:
+### 2.1 Conferir o `config.js`
+
+Abra `assets/js/config.js` e confirme `studioName` e `whatsapp`. Depois do envio, qualquer troca vira um novo commit.
+
+### 2.2 Enviar em commits organizados
+
+Abra o terminal dentro da pasta do projeto (a que contém o `index.html`) e rode, um bloco por vez. Cada commit tem título de até 50 caracteres e uma descrição que explica o que e por quê.
 
 ```bash
 git init
-git add .
-git commit -m "feat: formulário de briefing"
 git branch -M main
-git remote add origin https://github.com/SEU-USUARIO/briefing-clientes.git
+git remote add origin https://github.com/feliperscavalcante/briefing-clientes.git
+```
+
+**Commit 1: estrutura e arquivos de apoio**
+
+```bash
+git add .gitignore .nojekyll
+git commit -m "chore: estrutura inicial e arquivos de apoio" -m "Adiciona .gitignore para ignorar arquivos de sistema e editor, e .nojekyll para o GitHub Pages servir os arquivos sem processar com Jekyll."
+```
+
+**Commit 2: documentação**
+
+```bash
+git add README.md docs/
+git commit -m "docs: adiciona README e guias do projeto" -m "Inclui a estrutura de pastas, a explicação da pontuação de perfil, como editar perguntas e o passo a passo de publicação no GitHub Pages."
+```
+
+**Commit 3: o formulário**
+
+```bash
+git add index.html assets/
+git commit -m "feat: adiciona formulário de briefing adaptativo" -m "Formulário em HTML, CSS e JavaScript puro. Adapta as perguntas ao perfil do cliente (padrão ou premium) pela pontuação das respostas, salva o progresso no navegador e envia as respostas por WhatsApp com mensagem pronta."
+```
+
+**Enviar tudo para o GitHub**
+
+```bash
+git status
 git push -u origin main
 ```
 
-Troque `SEU-USUARIO` pelo seu nome de usuário do GitHub e `briefing-clientes` pelo nome que você escolheu.
-
-**Antes de enviar, confira o `config.js`:** o nome do estúdio e o WhatsApp precisam estar corretos.
+`git status` deve mostrar *nothing to commit, working tree clean*. Se aparecer algum arquivo em vermelho, ele ficou fora dos commits: adicione e faça um commit com o título que descreve a alteração.
 
 Problemas comuns:
 
 - **`git: command not found`**: instale o Git em git-scm.com e reabra o terminal.
-- **Pede usuário e senha e recusa a senha**: o GitHub não aceita mais a senha da conta no terminal. Use um *Personal Access Token* (GitHub → Settings → Developer settings → Personal access tokens) no lugar da senha, ou instale o GitHub Desktop e envie por ele.
-- **`remote origin already exists`**: rode `git remote set-url origin https://github.com/SEU-USUARIO/briefing-clientes.git` e tente o `git push` de novo.
+- **`Author identity unknown` ao commitar**: o Git ainda não sabe quem você é. Rode uma vez `git config --global user.name "Felipe Cavalcante"` e `git config --global user.email "SEU-EMAIL-DO-GITHUB"`, e repita o commit.
+- **Pede usuário e senha e recusa a senha**: o GitHub não aceita mais a senha da conta no terminal. Use um *Personal Access Token* (GitHub, Settings, Developer settings, Personal access tokens) no lugar da senha, ou envie pelo GitHub Desktop. Se você já publica outros projetos do computador, o login salvo deve funcionar sozinho.
+- **`remote origin already exists`**: rode `git remote set-url origin https://github.com/feliperscavalcante/briefing-clientes.git` e tente o `git push` de novo.
 - **`failed to push some refs`**: normalmente o repositório foi criado com README. Rode `git pull origin main --allow-unrelated-histories`, resolva se houver conflito e envie de novo.
+- **`pathspec ... did not match any files`** num `git add`: você não está na pasta do projeto. Rode `pwd` (ou `cd` no Windows) e entre na pasta certa.
 - **O arquivo `.nojekyll` não aparece**: ele começa com ponto, então fica oculto no Finder e no Explorer. No terminal, `ls -a` mostra.
 
 Ao terminar, atualize a página do repositório no GitHub. Você deve ver `index.html`, as pastas `assets` e `docs`, e o `README.md`.
@@ -70,7 +101,7 @@ Ao terminar, atualize a página do repositório no GitHub. Você deve ver `index
 O endereço padrão é:
 
 ```
-https://SEU-USUARIO.github.io/briefing-clientes/
+https://feliperscavalcante.github.io/briefing-clientes/
 ```
 
 Problemas comuns:
@@ -180,15 +211,27 @@ Se algo mudou e você não vê no site, limpe o cache: `Ctrl + F5` no computador
 
 ## Atualizar depois
 
-Sempre que alterar perguntas ou textos:
+Sempre que alterar algo, faça um commit com título de até 50 caracteres e uma descrição curta. Prefixos usados:
+
+| Prefixo | Quando usar |
+|---|---|
+| `feat` | Funcionalidade ou pergunta nova |
+| `fix` | Correção de erro ou de texto |
+| `style` | Só visual (cores, espaçamento) |
+| `docs` | Documentação |
+| `chore` | Configuração e manutenção |
+
+Exemplo:
 
 ```bash
 git add .
-git commit -m "fix: ajusta pergunta de preço"
+git commit -m "fix: ajusta texto da pergunta de preço" -m "Troca o texto de apoio para deixar claro que a faixa de preço é opcional e pode ser pulada."
 git push
 ```
 
-O GitHub Pages republica sozinho em 1 a 2 minutos.
+O GitHub Pages republica sozinho em 1 a 2 minutos. Se o domínio próprio estiver ligado, rode `git pull origin main` antes do `git push` (veja a etapa 4.5).
+
+Se você mudar as perguntas, troque o final de `storageKey` em `config.js` no mesmo commit, e diga isso na descrição.
 
 ## Enviar um link personalizado para cada cliente
 
